@@ -1,5 +1,6 @@
 package com.chat_app.Real_Time_Chat_Application.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.web.context.WebApplicationContext;
@@ -10,6 +11,9 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 @Configuration
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer{
+	 @Value("${app.frontend-url:http://localhost:5173}")
+	    private String frontendUrl;
+
 	@Override
      public void configureMessageBroker(MessageBrokerRegistry config) {
     	 config.enableSimpleBroker("/topic");
@@ -28,7 +32,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer{
 		.withSockJS();
 		
 		 registry.addEndpoint("/chat-ws")
-         .setAllowedOriginPatterns("*");
+         .setAllowedOriginPatterns(frontendUrl);
 		
 	}
 	// /chat endpoint par connection apka establish hoga
