@@ -24,6 +24,8 @@ target/
 
 # Environment variables and secrets
 .env
+# Environment files
+.env*
 
 # Log files
 *.log

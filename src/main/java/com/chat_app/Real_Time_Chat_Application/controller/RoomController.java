@@ -24,7 +24,7 @@ import com.chat_app.Real_Time_Chat_Application.service.RoomService;
 
 @RestController
 @RequestMapping("/api/v1/rooms")
-@CrossOrigin("http://localhost:5173")
+@CrossOrigin(origins = "${app.frontend-url:http://localhost:5173}")
 public class RoomController {
 
 	@Autowired
